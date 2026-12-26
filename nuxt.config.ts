@@ -23,7 +23,8 @@ export default defineNuxtConfig({
     redirectStatusCode: '301',
     linkCacheTtl: 60,
     redirectWithQuery: false,
-    redirectNoStore: false,
+    // Fork default (upstream: false): a cached 301 hides link edits and repeat clicks.
+    redirectNoStore: true,
     // Deprecated NUXT_HOME_URL alias; kept so pre-public deployments keep redirecting `/`.
     homeURL: '',
     cfAccountId: '',
