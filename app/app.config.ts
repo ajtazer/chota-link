@@ -1,5 +1,6 @@
 export default defineAppConfig({
   title: 'Chota-Link',
+  documentation: 'https://docs.sink.cool',
   github: 'https://github.com/ajtazer/chota-link',
   coffee: 'https://sink.cool/coffee',
   twitter: '',

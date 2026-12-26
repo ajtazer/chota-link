@@ -13,26 +13,60 @@
   ],
   "keep_vars": true,
   "upload_source_maps": true,
-  // Upstream also enables observability (logs/traces), an R2 bucket for
-  // backups and image uploads, and a daily backup cron. They are left out on
-  // purpose so deploying this version needs no new Cloudflare resources and
-  // changes no Worker settings. Backups and uploads report "not configured".
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
   "ai": {
     "binding": "AI",
     "remote": true
   },
+  "analytics": {
+    "binding": "ANALYTICS_SQL",
+    "remote": true
+  },
+  // Values marked with DEPLOY_* below are placeholders for local/dev.
+  // CLI deploy (pnpm deploy:worker / deploy:config) rewrites them into gitignored wrangler.deploy.jsonc.
+  // Prefer setting DEPLOY_* in .env or Workers Builds / Pages variables — do not hardcode production IDs here.
   "analytics_engine_datasets": [
     {
       "binding": "ANALYTICS",
-      "dataset": "sink"
+      "dataset": "sink" // Override with DEPLOY_ANALYTICS_DATASET (default: sink). Keep in sync with NUXT_DATASET at runtime.
     }
   ],
   "kv_namespaces": [
     {
       "binding": "KV",
-      "id": "316894477eef4443b43cb11b6c243de1"
+      "id": "316894477eef4443b43cb11b6c243de1" // Override with DEPLOY_KV_NAMESPACE_ID
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sink", // Override with DEPLOY_D1_DATABASE_NAME (default: sink)
+      "database_id": "ef964055-65bf-4b78-b109-ac9c9290ae62", // Override with DEPLOY_D1_DATABASE_ID (required for CLI deploy)
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      // preview_bucket_name: DEPLOY_R2_PREVIEW_BUCKET_NAME (falls back to DEPLOY_R2_BUCKET_NAME)
+      // omit DEPLOY_R2_BUCKET_NAME to drop R2 from generated deploy config
+      "preview_bucket_name": "sink",
+      "bucket_name": "sink" // Override with DEPLOY_R2_BUCKET_NAME
+    }
+  ],
+  "triggers": {
+    "crons": ["0 0 * * *"] // Run backup task daily at 00:00 UTC
+  },
   "routes": [
     {
       "pattern": "s.bihari.xyz/*",

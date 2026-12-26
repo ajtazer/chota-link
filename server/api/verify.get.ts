@@ -14,19 +14,36 @@ defineRouteMeta({
 
 export default eventHandler((event) => {
   const authMethod: unknown = event.context.authMethod
-  if (authMethod !== 'site-token' && authMethod !== 'cloudflare-access') {
+  const userID: unknown = event.context.userID
+  const userEmail: unknown = event.context.userEmail
+  if (
+    (
+      authMethod !== 'site-token'
+      && authMethod !== 'access-user'
+      && authMethod !== 'access-service'
+    )
+    || typeof userID !== 'string'
+    || !userID
+    || typeof userEmail !== 'string'
+    || !userEmail
+  ) {
     throw createError({
       status: 401,
       statusText: 'Unauthorized',
     })
   }
 
-  const { cfAccessTeamDomain, cfAccessAud } = useRuntimeConfig(event)
+  const { cfAccessTeamDomain, cfAccessAud, disableOg, redirectWithQuery } = useRuntimeConfig(event)
 
   return {
     name: 'Sink',
     url: 'https://sink.cool',
     authMethod,
+    userID,
+    userEmail,
     accessEnabled: isCloudflareAccessConfigured(cfAccessTeamDomain, cfAccessAud),
+    isAdmin: isAdmin(event),
+    disableOg: Boolean(disableOg),
+    redirectWithQuery: Boolean(redirectWithQuery),
   }
 })

@@ -13,7 +13,7 @@ const { title, github } = useAppConfig()
   >
     <section
       class="
-        rounded-3xl border border-white/10 bg-black/45 p-6 shadow-2xl
+        rounded-3xl border border-white/10 bg-zinc-950/90 p-6 shadow-2xl
         shadow-fuchsia-900/20 backdrop-blur-xl
         md:p-10
       "
@@ -72,7 +72,7 @@ const { title, github } = useAppConfig()
               hover:bg-white/10
             "
           >
-            <GitHubIcon class="h-4 w-4" />
+            <GitHubIcon class="size-4" />
             GitHub
           </a>
         </div>
